@@ -1,0 +1,47 @@
+# ---- Betriebssystem / Editor ----
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ---- IntelliJ / IDE ----
+.idea/
+*.iml
+out/
+
+# ---- Java / Maven ----
+target/
+*.log
+hs_err_pid*.log
+replay_pid*.log
+# mvnw/wrapper behalten (gehören ins Repo):
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/**
+!mvnw
+!mvnw.cmd
+
+# ---- Spring Boot ----
+*.h2.db
+*.sqlite
+
+# ---- OpenTelemetry Agent (lokal abgelegt) ----
+backend/otel/*.jar
+
+# ---- Node / Vite / Frontend ----
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.cache/
+frontend/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---- Env / Secrets (falls genutzt) ----
+.env
+.env.*
+*.local
+
+# ---- Docker (lokale Artefakte) ----
+*.pid
+docker-data/
