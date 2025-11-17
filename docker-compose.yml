@@ -1,14 +1,45 @@
 services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: otel-backend
+    environment:
+      OTEL_SERVICE_NAME: otel-backend
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_RESOURCE_ATTRIBUTES: deployment.environment=demo
+      SERVER_PORT: 8080
+    depends_on:
+      - otel-collector
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: otel-frontend
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+    depends_on:
+      - backend
+      - otel-collector
+    ports:
+      - "5173:5173"
+
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.99.0
+    container_name: otel-collector
     command: ["--config=/etc/otelcol/collector.yaml"]
     volumes:
       - ./collector.yaml:/etc/otelcol/collector.yaml:ro
     ports:
-      - "14317:4317"   # gRPC (Backend)
-      - "14318:4318"   # HTTP (Browser)
+      - "14317:4317"   # gRPC von Host aus
+      - "14318:4318"   # HTTP von Host aus
+
   jaeger:
     image: jaegertracing/all-in-one:latest
+    container_name: jaeger
     environment:
       - COLLECTOR_OTLP_ENABLED=true
     ports:

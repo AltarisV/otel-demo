@@ -7,7 +7,7 @@ export default defineConfig({
         port: 5173,
         proxy: {
             '/otlp': {
-                target: 'http://localhost:14318',
+                target: 'http://otel-collector:4318',
                 changeOrigin: false,
                 secure: false,
                 rewrite: (path) => path.replace(/^\/otlp/, '')
